@@ -40,9 +40,6 @@ python3.12 -m venv .venv
 ## Workflow outputs
 
 - `src/inspect_data.py` writes eight sample rows from each of the three raw datasets to `outputs/tables/data_inventory.json`.
-- `src/clean_data.py` reads raw inputs and rebuilds GeoParquet files under `data/processed/`. It does not modify raw files.
+- `src/clean_data.py` reads raw inputs and rebuilds GeoParquet files under `data/processed/`. It does not modify raw files. The Community Vulnerability layer is copied to GeoParquet without changing its attributes or geometry.
+- `src/analyze_community_vulnerability.py` reads Community Vulnerability features from `data/processed/cleaned_community_vulnerability.parquet`; it still reads the raw geodatabase catalog for field aliases and metadata. Run `src/clean_data.py` before the analysis.
 - The plotting scripts create `outputs/figures/tidal_marsh_shoreline_map.png`, `outputs/figures/marsh_area_by_class.png`, `outputs/figures/shoreline_characteristics_by_marsh_proximity.png`, and `outputs/figures/wave_height_by_tidal_connectivity.png`.
-
-## Scope and limitations
-
-The charts describe mapped marsh area, modeled wave-height outputs across marsh connectivity classes, and shoreline characteristics near marshes. The wave-height chart compares the dataset's minimum and maximum output fields; it does not calculate wave-height reduction. The shoreline comparison uses a 100-meter buffer and an `intersects` join; it measures association, not marsh-caused flood reduction. The full population/equity and flood-exposure/protection-potential analyses are not yet implemented.

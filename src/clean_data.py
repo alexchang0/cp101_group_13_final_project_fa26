@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Clean the Baylands Resilience Metrics, BHM2020, and updated shoreline data."""
+"""Clean the project geospatial datasets into GeoParquet."""
 
 from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
+
+
+VULNERABILITY_LAYER = "CommunityVulnerability_BCDC_2020"
 
 
 def main():
@@ -14,6 +17,52 @@ def main():
     processed_folder = project_folder / "data" / "processed"
     processed_folder.mkdir(parents=True, exist_ok=True)
     target_crs = "EPSG:26910"
+
+    # Process Community Vulnerability
+    vulnerability_file = raw_folder / "e221c89f-01bd-4e37-a742-31a7735df244.gdb"
+    vulnerability = gpd.read_file(
+        vulnerability_file,
+        layer=VULNERABILITY_LAYER,
+        engine="pyogrio",
+    )
+
+    required_fields = {
+        "GEOID",
+        "socVulnRank",
+        "SUM_res_units_2010_exp_FEMA100",
+        "SUM_total_residential_units_201",
+    }
+    missing_fields = required_fields - set(vulnerability.columns)
+    if missing_fields:
+        print("Missing required fields:", sorted(missing_fields))
+    print("Rows:", len(vulnerability))
+
+    if "GEOID" in vulnerability.columns:
+        geoid = vulnerability["GEOID"].astype("string")
+        print("GEOID missing:", int(geoid.isna().sum()))
+        print("GEOID duplicates:", int(geoid.duplicated().sum()))
+        print("GEOID values not 12 digits:", int((~geoid.str.fullmatch(r"\d{12}").fillna(False)).sum()))
+
+    if "socVulnRank" in vulnerability.columns:
+        print("Vulnerability ranks found:")
+        print(vulnerability["socVulnRank"].value_counts(dropna=False).to_string())
+
+    exposure_fields = {
+        "SUM_res_units_2010_exp_FEMA100",
+        "SUM_total_residential_units_201",
+    }
+    if exposure_fields.issubset(vulnerability.columns):
+        exposed = pd.to_numeric(vulnerability["SUM_res_units_2010_exp_FEMA100"], errors="coerce")
+        total = pd.to_numeric(vulnerability["SUM_total_residential_units_201"], errors="coerce")
+        exceedances = exposed.notna() & total.notna() & (total > 0) & (exposed > total)
+        print("FEMA 100 exposure above unresolved residential total:", int(exceedances.sum()))
+    else:
+        print("Could not check FEMA 100 exposure against unresolved residential total.")
+
+    vulnerability.to_parquet(
+        processed_folder / "cleaned_community_vulnerability.parquet",
+        index=False,
+    )
 
     # Clean Baylands Resilience Metrics
     print("Baylands Resilience Metrics")

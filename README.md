@@ -24,22 +24,28 @@ Keep the Community Vulnerability geodatabase directory name as supplied; do not 
 
 ## Install and run
 
-The project uses Python 3.12. Run commands from the repository root:
+The project uses Python 3.12. Run commands from the repository root, in this order (each script uses files made by the ones before it):
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python src/inspect_data.py
 .venv/bin/python src/clean_data.py
-.venv/bin/python src/map_tidal_marsh.py
-.venv/bin/python src/plot_marsh_area_by_class.py
-.venv/bin/python src/plot_shoreline_by_marsh_proximity.py
-.venv/bin/python src/plot_wave_height_by_connectivity.py
+.venv/bin/python src/wave_attenuation.py
+.venv/bin/python src/shoreline_communities.py
+.venv/bin/python src/compare_communities.py
+.venv/bin/python src/priority_index.py
+.venv/bin/python src/map_wave_attenuation.py
+.venv/bin/python src/map_flood_exposure.py
 ```
 
 ## Workflow outputs
 
-- `src/inspect_data.py` writes eight sample rows from each of the three raw datasets to `outputs/tables/data_inventory.json`.
 - `src/clean_data.py` reads raw inputs and rebuilds GeoParquet files under `data/processed/`. It does not modify raw files. The Community Vulnerability layer is copied to GeoParquet without changing its attributes or geometry.
-- `src/analyze_community_vulnerability.py` reads Community Vulnerability features from `data/processed/cleaned_community_vulnerability.parquet`; it still reads the raw geodatabase catalog for field aliases and metadata. Run `src/clean_data.py` before the analysis.
-- The plotting scripts create `outputs/figures/tidal_marsh_shoreline_map.png`, `outputs/figures/marsh_area_by_class.png`, `outputs/figures/shoreline_characteristics_by_marsh_proximity.png`, and `outputs/figures/wave_height_by_tidal_connectivity.png`.
+- `src/wave_attenuation.py` calculates wave attenuation for each modeled marsh (100-year wave height offshore minus at the back of the marsh, SFEI's definition) and writes `outputs/tables/wave_attenuation_*.csv`, `outputs/figures/wave_attenuation_by_subembayment.png` and `data/processed/wave_attenuation.parquet`.
+- `src/shoreline_communities.py` keeps block groups within 1 km of the shoreline, gives each one the average attenuation of modeled marshes within 1 km (0 if none), a marsh group and its closest part of the Bay. Writes `outputs/tables/shoreline_communities.csv` and `data/processed/shoreline_communities.parquet`.
+- `src/compare_communities.py` compares demographics, social vulnerability and flood exposure across marsh groups and parts of the Bay. Writes `outputs/tables/community_comparison*.csv`, `outputs/tables/homes_exposed_by_water_level.csv` and three charts in `outputs/figures/`.
+- `src/priority_index.py` flags communities that are flood exposed, socially vulnerable and get less than half the wave cut. Writes `outputs/tables/priority_communities*.csv` and a chart.
+- `src/map_wave_attenuation.py` makes the interactive map `outputs/maps/marsh_wave_attenuation_map.html` (lonboard).
+- `src/map_flood_exposure.py` makes the animated map `outputs/maps/flood_exposure_animation.html` (Plotly) and `outputs/tables/people_flooding_by_protection.csv`.
+
+Earlier exploratory scripts (not part of the main pipeline): `src/inspect_data.py`, `src/map_tidal_marsh.py`, `src/plot_marsh_area_by_class.py`, `src/plot_shoreline_by_marsh_proximity.py`, `src/plot_wave_height_by_connectivity.py`, and `src/analyze_community_vulnerability.py` (reads `data/processed/cleaned_community_vulnerability.parquet`).

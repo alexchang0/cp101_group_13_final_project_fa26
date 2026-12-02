@@ -12,7 +12,7 @@ distance = 1000  # meters, all layers are in EPSG:26910
 
 blocks = gpd.read_parquet(processed / "cleaned_community_vulnerability.parquet")
 shore = gpd.read_parquet(processed / "cleaned_shore_inventory_bhm2020_update.parquet")
-metrics = gpd.read_parquet(processed / "cleaned_baylands_resilience_metrics.parquet", columns=["Unit_Type", "geometry"])
+metrics = gpd.read_parquet(processed / "cleaned_baylands_resilience_metrics.parquet", columns=["Unit_Type", "Subembayment_Name", "geometry"])
 waves = gpd.read_parquet(processed / "wave_attenuation.parquet")
 print("block groups in the Bay Area:", len(blocks))
 
@@ -42,9 +42,18 @@ blocks["marsh_group"] = "No marsh"
 blocks.loc[blocks["near_marsh"], "marsh_group"] = "Marsh, no wave data"
 blocks.loc[blocks["modeled_marshes"] > 0, "marsh_group"] = "Marsh with wave data"
 
+# part of the Bay: SFEI splits the Bay into 5 subembayments, give each community the closest one
+bays = metrics[["Subembayment_Name", "geometry"]].copy()
+bays["geometry"] = bays.simplify(50)  # much faster, and 50 m does not change which one is closest
+bays = bays.dissolve(by="Subembayment_Name")
+for name in bays.index:
+    blocks[name] = blocks.distance(bays.loc[name, "geometry"])
+blocks["subembayment"] = blocks[list(bays.index)].idxmin(axis=1)
+blocks = blocks.drop(columns=list(bays.index))
+
 print(blocks.groupby("marsh_group").agg(block_groups=("GEOID", "count"), people=("estimate_totPop", "sum"), attenuation_pct=("attenuation_pct", "mean")).round(1))
 
 blocks.to_parquet(processed / "shoreline_communities.parquet")
-columns = ["GEOID", "NAME", "marsh_group", "modeled_marshes", "attenuation_ft", "attenuation_pct", "socVulnRank", "estimate_totPop"]
+columns = ["GEOID", "NAME", "subembayment", "marsh_group", "modeled_marshes", "attenuation_ft", "attenuation_pct", "socVulnRank", "estimate_totPop"]
 blocks[columns].round(2).to_csv(root / "outputs/tables/shoreline_communities.csv", index=False)
 print("saved shoreline communities")

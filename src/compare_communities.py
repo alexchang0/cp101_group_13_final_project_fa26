@@ -49,9 +49,22 @@ flooding = pd.DataFrame(flooding).T.round(1)
 print(table)
 print(flooding)
 
+# by part of the Bay: how the protection is spread across places
+by_bay = {}
+for name in sorted(shore["subembayment"].unique()):
+    df = shore[shore["subembayment"] == name]
+    row = summarize(df)
+    row["behind_modeled_marsh_pct"] = df.loc[df["marsh_group"] == "Marsh with wave data", "estimate_totPop"].sum() / row["people"] * 100
+    row["avg_wave_reduction_pct"] = (df["attenuation_pct"] * df["estimate_totPop"]).sum() / row["people"]  # for the average resident, 0 if no marsh
+    row["homes_exposed_100yr_pct"] = df["SUM_res_units_2010_exp_FEMA100"].sum() / df["SUM_total_residential_units_201"].sum() * 100
+    by_bay[name] = row
+by_bay = pd.DataFrame(by_bay).T.round(1)
+print(by_bay)
+
 tables = root / "outputs/tables"
 table.to_csv(tables / "community_comparison.csv")
 flooding.to_csv(tables / "homes_exposed_by_water_level.csv")
+by_bay.to_csv(tables / "community_comparison_by_subembayment.csv")
 
 # chart 1: who lives in each group
 labels = {"low_income_pct": "Low income", "people_of_color_pct": "People of color", "limited_english_pct": "Limited English (households)", "renter_pct": "Renters (households)", "high_vulnerability_pct": "High or highest social vulnerability"}
@@ -76,4 +89,14 @@ ax.set_title("Share of homes exposed to flooding as the water rises")
 ax.legend(frameon=False)
 ax.spines[["top", "right"]].set_visible(False)
 fig.savefig(figures / "homes_exposed_by_water_level.png", dpi=200, bbox_inches="tight")
+
+# chart 3: protection, vulnerability and flooding in each part of the Bay
+labels = {"behind_modeled_marsh_pct": "People behind a modeled marsh", "high_vulnerability_pct": "People with high or highest social vulnerability", "homes_exposed_100yr_pct": "Homes in the 100-year flood zone"}
+ax = by_bay[list(labels)].rename(columns=labels).plot.barh(figsize=(9, 6), color=["#2171b5", "#c8102e", "#bdbdbd"], width=0.8)
+ax.invert_yaxis()
+ax.set_xlabel("Percent")
+ax.set_title("Marsh protection, vulnerability and flooding by part of the Bay")
+ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.12))
+ax.spines[["top", "right"]].set_visible(False)
+plt.savefig(figures / "comparison_by_subembayment.png", dpi=200, bbox_inches="tight")
 print("saved tables and charts")

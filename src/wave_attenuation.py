@@ -7,10 +7,10 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import pandas as pd
+import geopandas as gpd
 
 root = Path(__file__).resolve().parents[1]
-metrics = pd.read_parquet(root / "data/processed/cleaned_baylands_resilience_metrics.parquet")
+metrics = gpd.read_parquet(root / "data/processed/cleaned_baylands_resilience_metrics.parquet")
 
 columns = {
     "MEAN_MAX_Output_Wave_Height": "wave_offshore_ft",
@@ -20,7 +20,7 @@ columns = {
     "MEAN_MEAN_Marsh_Width_Needed": "extra_width_ft",
     "MEDIAN_Mudflat_Contribution": "mudflat_pct",
 }
-waves = metrics[["OLU_ID", "OLU_Name", "Subembayment_Name", "Majority_Class"] + list(columns)]
+waves = metrics[["OLU_ID", "OLU_Name", "Subembayment_Name", "Majority_Class", "geometry"] + list(columns)]
 waves = waves.rename(columns=columns)
 
 # only bay-facing marshes were modeled, so most units have no wave values
@@ -54,9 +54,12 @@ by_olu = waves.groupby(["OLU_ID", "OLU_Name"]).agg(
 
 tables = root / "outputs/tables"
 tables.mkdir(parents=True, exist_ok=True)
-waves.to_csv(tables / "wave_attenuation_by_unit.csv", index=False)
+waves.drop(columns="geometry").to_csv(tables / "wave_attenuation_by_unit.csv", index=False)
 by_bay.to_csv(tables / "wave_attenuation_by_subembayment.csv")
 by_olu.to_csv(tables / "wave_attenuation_by_olu.csv", index=False)
+
+# keep the marsh shapes too, so other scripts can map and join them
+waves.to_parquet(root / "data/processed/wave_attenuation.parquet")
 
 # chart: median wave height offshore vs back of marsh for each subembayment
 by_bay = by_bay.sort_values("wave_offshore_ft")

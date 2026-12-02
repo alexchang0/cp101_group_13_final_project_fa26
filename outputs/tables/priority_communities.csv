@@ -1,0 +1,79 @@
+GEOID,NAME,subembayment,marsh_group,attenuation_pct,socVulnRank,homes_flooded_pct,estimate_totPop,priority_score
+060855045044,"Block Group 4, Census Tract 5045.04, Santa Clara County, California",Lower South Bay,No marsh,0.0,High social vulnerability,45.8,7360.0,3
+060411122011,"Block Group 1, Census Tract 1122.01, Marin County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,99.8,4805.0,3
+060816062002,"Block Group 2, Census Tract 6062, San Mateo County, California",South Bay,No marsh,0.0,Highest social vulnerability,39.5,4015.0,3
+060411122021,"Block Group 1, Census Tract 1122.02, Marin County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,97.8,3943.0,3
+060411041022,"Block Group 2, Census Tract 1041.02, Marin County, California",San Pablo Bay,"Marsh, no wave data",0.0,Highest social vulnerability,60.4,3811.0,3
+060411122012,"Block Group 2, Census Tract 1122.01, Marin County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,100.1,3371.0,3
+060014287001,"Block Group 1, Census Tract 4287, Alameda County, California",Central Bay,No marsh,0.0,High social vulnerability,40.2,3336.0,3
+060552010041,"Block Group 1, Census Tract 2010.04, Napa County, California",San Pablo Bay,No marsh,0.0,High social vulnerability,21.1,3285.0,3
+060014204001,"Block Group 1, Census Tract 4204, Alameda County, California",Central Bay,"Marsh, no wave data",0.0,High social vulnerability,101.2,3164.0,3
+060816102021,"Block Group 1, Census Tract 6102.02, San Mateo County, California",South Bay,"Marsh, no wave data",0.0,High social vulnerability,55.7,3151.0,3
+060014351042,"Block Group 2, Census Tract 4351.04, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,31.6,3146.0,3
+060133100003,"Block Group 3, Census Tract 3100, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,27.9,3085.0,3
+060750179021,"Block Group 1, Census Tract 179.02, San Francisco County, California",Central Bay,Marsh with wave data,46.6,High social vulnerability,53.6,3064.0,3
+060816104002,"Block Group 2, Census Tract 6104, San Mateo County, California",South Bay,"Marsh, no wave data",0.0,High social vulnerability,47.9,2915.0,3
+060855089001,"Block Group 1, Census Tract 5089, Santa Clara County, California",Lower South Bay,No marsh,0.0,High social vulnerability,40.6,2898.0,3
+060014377021,"Block Group 1, Census Tract 4377.02, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,11.4,2762.0,3
+060816060001,"Block Group 1, Census Tract 6060, San Mateo County, California",South Bay,No marsh,0.0,High social vulnerability,99.1,2751.0,3
+060014332002,"Block Group 2, Census Tract 4332, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,48.7,2612.0,3
+060816121003,"Block Group 3, Census Tract 6121, San Mateo County, California",Lower South Bay,"Marsh, no wave data",0.0,Highest social vulnerability,83.7,2589.0,3
+060014376001,"Block Group 1, Census Tract 4376, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,17.5,2542.0,3
+060133672002,"Block Group 2, Census Tract 3672, Contra Costa County, California",San Pablo Bay,No marsh,0.0,Highest social vulnerability,19.3,2510.0,3
+060952518021,"Block Group 1, Census Tract 2518.02, Solano County, California",San Pablo Bay,"Marsh, no wave data",0.0,Highest social vulnerability,32.8,2446.0,3
+060014075002,"Block Group 2, Census Tract 4075, Alameda County, California",Central Bay,No marsh,0.0,Highest social vulnerability,27.1,2404.0,3
+060133050004,"Block Group 4, Census Tract 3050, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,11.3,2271.0,3
+060816121005,"Block Group 5, Census Tract 6121, San Mateo County, California",Lower South Bay,No marsh,0.0,Highest social vulnerability,91.3,2255.0,3
+060816061003,"Block Group 3, Census Tract 6061, San Mateo County, California",South Bay,No marsh,0.0,High social vulnerability,99.6,2218.0,3
+060133072052,"Block Group 2, Census Tract 3072.05, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,29.2,2193.0,3
+060133141044,"Block Group 4, Census Tract 3141.04, Contra Costa County, California",Suisun Bay,"Marsh, no wave data",0.0,Highest social vulnerability,28.3,2190.0,3
+060855044181,"Block Group 1, Census Tract 5044.18, Santa Clara County, California",Lower South Bay,No marsh,0.0,Highest social vulnerability,33.4,2169.0,3
+060816102014,"Block Group 4, Census Tract 6102.01, San Mateo County, California",South Bay,"Marsh, no wave data",0.0,Highest social vulnerability,54.9,2021.0,3
+060411101003,"Block Group 3, Census Tract 1101, Marin County, California",Central Bay,"Marsh, no wave data",0.0,High social vulnerability,11.5,1940.0,3
+060014324003,"Block Group 3, Census Tract 4324, Alameda County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,24.4,1925.0,3
+060855044131,"Block Group 1, Census Tract 5044.13, Santa Clara County, California",Lower South Bay,"Marsh, no wave data",0.0,Highest social vulnerability,56.9,1923.0,3
+060133690014,"Block Group 4, Census Tract 3690.01, Contra Costa County, California",San Pablo Bay,No marsh,0.0,Highest social vulnerability,84.9,1914.0,3
+060133680022,"Block Group 2, Census Tract 3680.02, Contra Costa County, California",San Pablo Bay,No marsh,0.0,Highest social vulnerability,19.1,1902.0,3
+060133072023,"Block Group 3, Census Tract 3072.02, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,49.0,1891.0,3
+060133361022,"Block Group 2, Census Tract 3361.02, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,31.4,1857.0,3
+060952524023,"Block Group 3, Census Tract 2524.02, Solano County, California",Suisun Bay,"Marsh, no wave data",0.0,Highest social vulnerability,14.4,1850.0,3
+060133131012,"Block Group 2, Census Tract 3131.01, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,50.4,1850.0,3
+060411121001,"Block Group 1, Census Tract 1121, Marin County, California",Central Bay,No marsh,0.0,Highest social vulnerability,92.7,1839.0,3
+060133072051,"Block Group 1, Census Tract 3072.05, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,68.6,1781.0,3
+060133922003,"Block Group 3, Census Tract 3922, Contra Costa County, California",San Pablo Bay,Marsh with wave data,41.9,High social vulnerability,15.4,1769.0,3
+060133680021,"Block Group 1, Census Tract 3680.02, Contra Costa County, California",San Pablo Bay,"Marsh, no wave data",0.0,High social vulnerability,67.1,1757.0,3
+060014336002,"Block Group 2, Census Tract 4336, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,99.6,1754.0,3
+060552005051,"Block Group 1, Census Tract 2005.05, Napa County, California",San Pablo Bay,No marsh,0.0,High social vulnerability,35.6,1716.0,3
+060133660021,"Block Group 1, Census Tract 3660.02, Contra Costa County, California",San Pablo Bay,No marsh,0.0,Highest social vulnerability,27.8,1692.0,3
+060133361021,"Block Group 1, Census Tract 3361.02, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,31.8,1686.0,3
+060952517011,"Block Group 1, Census Tract 2517.01, Solano County, California",San Pablo Bay,"Marsh, no wave data",0.0,High social vulnerability,13.0,1649.0,3
+060855045073,"Block Group 3, Census Tract 5045.07, Santa Clara County, California",Lower South Bay,"Marsh, no wave data",0.0,High social vulnerability,46.7,1634.0,3
+060014384002,"Block Group 2, Census Tract 4384, Alameda County, California",South Bay,No marsh,0.0,High social vulnerability,31.0,1623.0,3
+060133050005,"Block Group 5, Census Tract 3050, Contra Costa County, California",Suisun Bay,No marsh,0.0,Highest social vulnerability,22.7,1602.0,3
+060552002023,"Block Group 3, Census Tract 2002.02, Napa County, California",San Pablo Bay,"Marsh, no wave data",0.0,Highest social vulnerability,37.7,1568.0,3
+060133580004,"Block Group 4, Census Tract 3580, Contra Costa County, California",San Pablo Bay,No marsh,0.0,Highest social vulnerability,69.5,1553.0,3
+060816062001,"Block Group 1, Census Tract 6062, San Mateo County, California",South Bay,No marsh,0.0,Highest social vulnerability,65.1,1543.0,3
+060014092002,"Block Group 2, Census Tract 4092, Alameda County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,21.0,1532.0,3
+060014336004,"Block Group 4, Census Tract 4336, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,83.6,1514.0,3
+060014430021,"Block Group 1, Census Tract 4430.02, Alameda County, California",Lower South Bay,No marsh,0.0,High social vulnerability,41.4,1495.0,3
+060014332003,"Block Group 3, Census Tract 4332, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,100.0,1428.0,3
+060014085002,"Block Group 2, Census Tract 4085, Alameda County, California",Central Bay,No marsh,0.0,Highest social vulnerability,19.2,1373.0,3
+060014335002,"Block Group 2, Census Tract 4335, Alameda County, California",South Bay,No marsh,0.0,High social vulnerability,54.2,1302.0,3
+060552005041,"Block Group 1, Census Tract 2005.04, Napa County, California",San Pablo Bay,No marsh,0.0,High social vulnerability,34.9,1249.0,3
+060133892002,"Block Group 2, Census Tract 3892, Contra Costa County, California",Central Bay,"Marsh, no wave data",0.0,Highest social vulnerability,97.4,1159.0,3
+060014287002,"Block Group 2, Census Tract 4287, Alameda County, California",Central Bay,No marsh,0.0,High social vulnerability,97.9,1148.0,3
+060014334006,"Block Group 6, Census Tract 4334, Alameda County, California",South Bay,Marsh with wave data,29.2,High social vulnerability,19.5,1118.0,3
+060014377013,"Block Group 3, Census Tract 4377.01, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,39.9,1003.0,3
+060014336001,"Block Group 1, Census Tract 4336, Alameda County, California",South Bay,No marsh,0.0,Highest social vulnerability,55.4,988.0,3
+060014085004,"Block Group 4, Census Tract 4085, Alameda County, California",Central Bay,No marsh,0.0,Highest social vulnerability,30.2,972.0,3
+060952515001,"Block Group 1, Census Tract 2515, Solano County, California",San Pablo Bay,No marsh,0.0,High social vulnerability,46.2,930.0,3
+060014085001,"Block Group 1, Census Tract 4085, Alameda County, California",Central Bay,No marsh,0.0,Highest social vulnerability,13.5,926.0,3
+060855045041,"Block Group 1, Census Tract 5045.04, Santa Clara County, California",Lower South Bay,No marsh,0.0,High social vulnerability,100.0,922.0,3
+060014359004,"Block Group 4, Census Tract 4359, Alameda County, California",South Bay,"Marsh, no wave data",0.0,High social vulnerability,65.2,907.0,3
+060552002032,"Block Group 2, Census Tract 2002.03, Napa County, California",San Pablo Bay,"Marsh, no wave data",0.0,High social vulnerability,49.2,873.0,3
+060133050003,"Block Group 3, Census Tract 3050, Contra Costa County, California",Suisun Bay,No marsh,0.0,High social vulnerability,11.5,772.0,3
+060855045051,"Block Group 1, Census Tract 5045.05, Santa Clara County, California",Lower South Bay,No marsh,0.0,High social vulnerability,83.7,721.0,3
+060552005032,"Block Group 2, Census Tract 2005.03, Napa County, California",San Pablo Bay,"Marsh, no wave data",0.0,High social vulnerability,76.6,575.0,3
+060014334003,"Block Group 3, Census Tract 4334, Alameda County, California",South Bay,Marsh with wave data,29.2,High social vulnerability,100.0,489.0,3
+060552002021,"Block Group 1, Census Tract 2002.02, Napa County, California",San Pablo Bay,"Marsh, no wave data",0.0,Highest social vulnerability,27.4,447.0,3
+060759809001,"Block Group 1, Census Tract 9809, San Francisco County, California",Central Bay,Marsh with wave data,46.6,High social vulnerability,13.4,272.0,3

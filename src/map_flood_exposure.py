@@ -51,5 +51,12 @@ fig = px.choropleth(long, geojson=shapes.set_index("GEOID").geometry.__geo_inter
 fig.update_geos(fitbounds="locations", visible=False)  # zoom to the Bay and hide the world map
 fig.update_traces(marker_line_width=0)
 
-fig.write_html(root / "outputs/maps/flood_exposure_animation.html", include_plotlyjs="cdn")  # load plotly from the web to keep the file small
+output_path = root / "outputs/maps/flood_exposure_animation.html"
+fig.write_html(output_path, include_plotlyjs="cdn")  # load plotly from the web to keep the file small
+html = output_path.read_text()
+html = html.replace(
+    "<style>html, body {height: 100%;}</style>",
+    "<style>html, body {height: 100%; margin: 0; overflow: hidden;}</style>",
+)
+output_path.write_text(html)
 print("saved map")

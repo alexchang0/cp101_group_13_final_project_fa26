@@ -40,7 +40,7 @@ outline = np.array([[200, 30, 30] if score == 3 else [255, 255, 255] for score i
 # click a community or marsh to see data. short names so they fit in the side panel,
 # and text instead of numbers so they don't print like 3.0799999237
 blocks = gpd.GeoDataFrame({"Area": blocks["NAME"].str.replace(", California", ""), "Bay": blocks["subembayment"], "Marsh": blocks["marsh_group"], "Reduced": blocks["attenuation_pct"].round().astype(int).astype(str) + "%",
-                           "Social": blocks["socVulnRank"], "Priority": blocks["priority_score"].astype(str) + " of 3", "People": blocks["estimate_totPop"].astype(int).astype(str)}, geometry=blocks["geometry"])
+                           "Social": blocks["socVulnRank"], "Priority": blocks["priority_score"].astype(str) + " of 3", "People": blocks["estimate_totPop"].astype(int).astype(str)}, geometry=blocks["geometry"]).reset_index(drop=True)
 marsh = gpd.GeoDataFrame({"Location": marsh["OLU_Name"], "Bay": marsh["Subembayment_Name"], "Wave in": marsh["wave_offshore_ft"].round(2).astype(str) + " ft",
                           "Wave out": marsh["wave_back_of_marsh_ft"].round(2).astype(str) + " ft", "Reduced": marsh["attenuation_pct"].round().astype(int).astype(str) + "%"}, geometry=marsh["geometry"]).reset_index(drop=True)
 

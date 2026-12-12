@@ -54,7 +54,8 @@
     }
     .eyebrow { margin: 0 0 18px; color: #a8cbbb; font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 880px; margin-bottom: 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.7rem, 6.5vw, 5.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; }
+    h1 { max-width: none; margin-bottom: 20px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 4.8vw, 4.25rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
+    h1 span { display: block; white-space: nowrap; }
     .dek { max-width: 720px; margin: 0; color: #dce9e2; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.45; }
     .hero-meta { margin-top: 36px; color: #b9cec4; font-size: .88rem; }
     .hero-meta span + span::before { content: "·"; margin: 0 10px; color: #78a393; }
@@ -67,9 +68,9 @@
     main { padding: 0 0 92px; }
     .intro { padding: 72px 0 30px; }
     .intro-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(30px, 7vw, 90px); align-items: start; }
-    .section-kicker { margin-bottom: 10px; color: var(--green); font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-    h2 { margin-bottom: 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
-    h3 { margin-bottom: 10px; font-size: 1.08rem; line-height: 1.3; }
+    .section-heading .section-kicker { margin-bottom: 16px; color: var(--green); font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.7rem, 2.5vw, 2.25rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; }
+    h2 { margin-bottom: 14px; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+    h3 { margin-bottom: 10px; font-size: 1.15rem; line-height: 1.3; }
     .intro p { max-width: 730px; margin-bottom: 14px; color: var(--muted); font-size: 1.08rem; }
     .question { padding: 24px; background: var(--sand); border-left: 4px solid var(--coral); }
     .question strong { display: block; margin-bottom: 8px; color: var(--green-dark); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; }
@@ -85,6 +86,7 @@
     figcaption { padding: 18px 22px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
     figcaption strong { color: var(--ink); }
     .viz-frame { overflow: hidden; width: 100%; height: min(76vh, 780px); min-height: 540px; background: #eaf0ed; }
+    .viz-frame.large-viz { height: 700px; min-height: 700px; }
     .viz-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
     .figure-links { display: flex; flex-wrap: wrap; gap: 16px; padding: 0 22px 20px; font-size: .88rem; font-weight: 700; }
 
@@ -99,7 +101,7 @@
 
     .priority-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: start; }
     .priority-copy { padding: 26px; background: var(--green-dark); color: #eef4ef; border-radius: 12px; }
-    .priority-copy h3 { color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; font-weight: 500; }
+    .priority-copy h3 { color: #fff; font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; font-weight: 500; }
     .priority-copy p { color: #c9d9d1; }
     .priority-copy ol { margin: 18px 0 0; padding-left: 22px; color: #e2ece6; }
     .priority-copy li { padding: 0 0 8px 4px; }
@@ -119,6 +121,9 @@
     .source { padding: 16px 18px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
     .source strong { display: block; margin-bottom: 3px; font-size: .9rem; }
     .source a { font-size: .84rem; }
+    .reference-list { margin: 0; padding-left: 24px; }
+    .reference-list li { margin: 0 0 16px; padding-left: 6px; color: var(--muted); overflow-wrap: anywhere; }
+    .reference-list em { color: var(--ink); }
     .download-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .button { display: inline-flex; min-height: 42px; align-items: center; padding: 9px 15px; border: 1px solid var(--green); border-radius: 5px; color: var(--green-dark); font-size: .86rem; font-weight: 750; text-decoration: none; }
     .button:hover { background: var(--green); color: #fff; }
@@ -134,6 +139,7 @@
       .nav { align-items: flex-start; flex-direction: column; gap: 7px; padding: 11px 0; }
       .navlinks { justify-content: flex-start; gap: 5px 14px; }
       .hero-inner { padding: 66px 0 48px; }
+      h1 { font-size: clamp(1.15rem, 6vw, 2.5rem); }
       .hero-inner::after { right: -38%; bottom: -15%; width: 80%; }
       .stats { grid-template-columns: 1fr; margin-top: 38px; }
       .stat { min-height: 0; padding: 17px 20px; }
@@ -143,6 +149,7 @@
       .story-section { padding: 48px 0; }
       .insight-grid { grid-template-columns: 1fr; }
       .viz-frame { height: 68vh; min-height: 430px; }
+      .viz-frame.large-viz { height: 700px; min-height: 700px; }
       .limitations ul, .sources { grid-template-columns: 1fr; }
       figcaption { padding: 15px 16px; }
       .figure-links { padding: 0 16px 16px; }
@@ -156,24 +163,20 @@
 <body>
   <nav class="topbar" aria-label="Main navigation">
     <div class="wrap nav">
-      <a class="brand" href="#top">SAN FRANCISCO BAY · MARSH &amp; SHORE</a>
+      <a class="brand" href="#top">SAN FRANCISCO BAY MARSHES</a>
       <div class="navlinks">
-        <a href="#communities">Communities</a>
-        <a href="#waves">Wave modeling</a>
-        <a href="#exposure">Flood exposure</a>
-        <a href="#priority">Priority screen</a>
-        <a href="#methods">Methods &amp; limits</a>
+        <a href="#introduction">Introduction</a><a href="#data">Data</a><a href="#methods">Methods</a>
+        <a href="#results">Results</a><a href="#limitations">Limitations</a>
       </div>
     </div>
   </nav>
 
   <header class="hero" id="top">
     <div class="wrap hero-inner">
-      <p class="eyebrow">CYPLAN 101 · San Francisco Bay Area</p>
-      <h1>Marshes, Coastal Protection, and Community Vulnerability</h1>
+      <p class="eyebrow">CYPLAN 101</p>
+      <h1><span>Marshes, Coastal Protection,</span><span>and Community Vulnerability</span></h1>
       <p class="dek">Examining the spatial relationship between tidal marsh protection, flood exposure, and shoreline community vulnerability in the San Francisco Bay Area.</p>
-      <div class="hero-meta"><span>Group 13 final project</span><span>Exploratory spatial analysis</span></div>
-
+      <div class="hero-meta"><span>Group 13</span><span>Alex Chang</span><span>Nick Choy</span><span>Ronit Jain</span></div>
       <div class="stats" aria-label="Project snapshot">
         <div class="stat"><strong>33.0%</strong><span>of residents in shoreline block groups live in groups ranked high or highest vulnerability</span></div>
         <div class="stat"><strong>24.6%</strong><span>of Bay-wide residents live in block groups ranked high or highest vulnerability</span></div>
@@ -183,179 +186,101 @@
   </header>
 
   <main>
-    <section class="intro">
-      <div class="wrap intro-grid">
-        <div>
-          <p class="section-kicker">The question</p>
-          <h2>How do these patterns meet along the shoreline?</h2>
-        </div>
-        <div>
-          <p>Baylands marshes can reduce incoming wave heights. This project brings together SFEI’s modeled wave data, BCDC community vulnerability and residential exposure estimates, and Bay shoreline data to describe where modeled wave reduction and community conditions occur near one another.</p>
-          <div class="question"><strong>What this is</strong><p>A spatial screening of modeled wave attenuation, home exposure, and community characteristics—not an estimate of flood damage prevented by marshes.</p></div>
-        </div>
+    <section class="story-section" id="introduction">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">01 · Introduction</p><h2>Research question</h2></div>
+        <div class="question"><strong>Research question</strong><p>How does modeled marsh wave attenuation vary across San Francisco Bay, and how does it spatially relate to shoreline community vulnerability and residential flood exposure?</p></div>
+        <p style="margin-top:20px">Specifically, this project focuses on tidal marshes and shoreline communities within the nine Bay Area counties (Alameda, Contra Costa, Marin, Napa, San Francisco, San Mateo, Santa Clara, Solano, and Sonoma counties) using mapped habitat conditions from 2020.</p>
+        <h3 style="margin-top:30px">Background and motivation</h3>
+        <p>As sea levels rise, coastal flooding places growing pressure on Bay Area shoreline communities, homes, and infrastructure. Tidal marshes can soften incoming waves, though their location and protective capacity vary across the Bay. At the same time, shoreline communities face different levels of flood exposure and social vulnerability, and have unequal resources to prepare for and recover from coastal hazards. These patterns motivate examining marsh conditions alongside community vulnerability and flood exposure.</p>
       </div>
     </section>
 
-    <section class="story-section" id="communities">
+    <section class="story-section" id="data">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">01 · People and place</p>
-          <h2><span class="number">1</span>Shoreline communities differ from the Bay-wide picture</h2>
-          <p>The analysis identifies 1,354 block groups within 1 km of mapped shoreline. Taken together, they include about 2.19 million residents. The demographic percentages below use source population or household estimates, depending on the measure.</p>
-        </div>
-
-        <div class="insight-grid">
-          <div class="insight"><span class="label">High or highest vulnerability</span><strong>33.0% vs 24.6%</strong><p>Share of residents in shoreline block groups compared with all Bay Area block groups.</p></div>
-          <div class="insight"><span class="label">People of color</span><strong>65.4% vs 60.2%</strong><p>Share of residents in shoreline block groups compared with the Bay-wide baseline.</p></div>
-          <div class="insight"><span class="label">Renter households</span><strong>50.6% vs 44.0%</strong><p>Share of households in shoreline block groups compared with the Bay-wide baseline.</p></div>
-        </div>
-
-        <figure class="figure">
-          <img src="outputs/figures/community_comparison.png" alt="Horizontal bars compare income, race, limited-English households, renter households, and high social vulnerability across marsh-proximity groups, all shoreline communities, and the Bay Area." loading="lazy">
-          <figcaption><strong>Who lives in shoreline communities with and without marshes nearby?</strong> The figure separates shoreline block groups into those near modeled marshes, near marshes without wave data, and with no marsh within 1 km. Bay-wide values use all 4,750 BCDC block groups. Demographic measures are aggregated from source counts; limited-English and renter measures use households as the denominator.</figcaption>
-        </figure>
-        <p class="small-note">“Near” means within 1 km in this analysis. These are block-group summaries, not descriptions of every person or household in a neighborhood.</p>
-      </div>
-    </section>
-
-    <section class="story-section" id="waves">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">02 · Modeled wave attenuation</p>
-          <h2><span class="number">2</span>Modeled wave reduction varies around the Bay</h2>
-          <p>For each modeled Marsh Unit, attenuation is calculated as the 100-year wave height offshore minus the height at the back of the marsh. Only units with usable values are shown; 178 of the 805 Marsh Units in the metrics layer had usable wave-height records.</p>
-        </div>
-
-        <figure class="figure">
-          <div class="viz-frame"><iframe src="outputs/maps/marsh_wave_attenuation_map.html" title="Interactive map of modeled marsh wave attenuation and nearby shoreline communities" loading="lazy"></iframe></div>
-          <figcaption><strong>Explore the modeled wave reduction.</strong> The map shows modeled Marsh Units and shoreline block groups colored by their average modeled attenuation nearby. Red outlines mark block groups selected by the exploratory priority screen below. Open the map in its own tab if it is slow to load.</figcaption>
-          <div class="figure-links"><a href="outputs/maps/marsh_wave_attenuation_map.html" target="_blank" rel="noopener">Open interactive map ↗</a></div>
-        </figure>
-
-        <figure class="figure">
-          <img src="outputs/figures/wave_attenuation_by_subembayment.png" alt="Paired bars compare median modeled 100-year wave height offshore and at the back of marsh units in five San Francisco Bay subembayments." loading="lazy">
-          <figcaption><strong>Median modeled offshore and back-of-marsh wave heights by subembayment.</strong> Differences between the paired bars show the median height reduction in feet. The modeled units are not a complete census of every marsh along the shoreline.</figcaption>
-        </figure>
-
-        <div class="callout"><p><strong>Coverage matters.</strong> A block group is assigned the average attenuation of modeled Marsh Units within 1 km. This is a distance-based summary; it does not determine whether a marsh is directly in front of a community or lies along the path of incoming waves.</p></div>
-      </div>
-    </section>
-
-    <section class="story-section" id="exposure">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">03 · Residential flood exposure</p>
-          <h2><span class="number">3</span>Nearby marshes and home exposure do not form a simple protection story</h2>
-          <p>BCDC’s block-group estimates describe 2010 homes exposed at a set of total water levels. In the current comparison, the share of homes exposed is higher in communities near modeled marshes than in communities with no marsh within 1 km. That association should not be read as marshes causing more flooding—or as a measure of protection.</p>
-        </div>
-
-        <figure class="figure">
-          <img src="outputs/figures/homes_exposed_by_water_level.png" alt="Line chart of the percentage of homes exposed at increasing total water levels for marsh-proximity groups, all shoreline communities, and the whole Bay Area." loading="lazy">
-          <figcaption><strong>Share of homes exposed as the BCDC total water level rises.</strong> At 108 inches above average high tide, 35.1% of homes are estimated exposed in shoreline block groups near a modeled Marsh Unit, compared with 14.7% where no marsh is within 1 km. These are precomputed exposure estimates for 2010 housing stock, not parcel-level inundation or observed flood outcomes.</figcaption>
-        </figure>
-
-        <figure class="figure">
-          <div class="viz-frame"><iframe src="outputs/maps/flood_exposure_animation.html" title="Animated map of block groups meeting the home-exposure threshold at increasing BCDC water levels" loading="lazy"></iframe></div>
-          <figcaption><strong>Explore where block groups cross the exposure threshold.</strong> The animation marks communities where at least 10% of homes are estimated exposed at each water level. Its population counts represent people living in those block groups, not a count of people whose own homes flood.</figcaption>
-          <div class="figure-links"><a href="outputs/maps/flood_exposure_animation.html" target="_blank" rel="noopener">Open flood exposure animation ↗</a></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="story-section" id="priority">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">04 · A screening view</p>
-          <h2><span class="number">4</span>Where do exposure, vulnerability, and low modeled attenuation overlap?</h2>
-          <p>The project combines three indicators to highlight shoreline block groups for closer examination. This is a transparent but exploratory screen, not a validated measure of restoration benefit or a ranking of where marsh work should happen.</p>
-        </div>
-
-        <div class="priority-grid">
-          <div class="priority-copy">
-            <h3>How the priority score is built</h3>
-            <p>Each block group receives one point for each condition met:</p>
-            <ol>
-              <li><strong>Home exposure:</strong> at least 10% of 2010 homes are in the FEMA 100-year exposure field.</li>
-              <li><strong>Social vulnerability:</strong> BCDC rank is high or highest.</li>
-              <li><strong>Low modeled attenuation:</strong> the nearby average is below 50%.</li>
-            </ol>
-            <p style="margin:18px 0 0">Block groups scoring 3 are outlined in red on the interactive map. The thresholds are choices for screening, not scientific cut points.</p>
-          </div>
-          <figure class="figure" style="margin:0">
-            <img src="outputs/figures/priority_communities_by_subembayment.png" alt="Bar chart showing residents living in communities meeting all three priority-screen criteria, by Bay subembayment." loading="lazy">
-            <figcaption><strong>Residents in block groups meeting all three criteria, by subembayment.</strong> This counts residents living in selected block groups; it does not estimate how many residents or homes would benefit from restoration.</figcaption>
-          </figure>
-        </div>
-
-        <figure class="figure">
-          <img src="outputs/figures/comparison_by_subembayment.png" alt="Comparison by subembayment of residents behind a modeled marsh, residents in high or highest vulnerability groups, and homes in the FEMA 100-year exposure zone." loading="lazy">
-          <figcaption><strong>Three different patterns, side by side.</strong> This compares the share of residents behind a modeled marsh, the share in high or highest vulnerability block groups, and the share of 2010 homes in the FEMA 100-year exposure field. These measures have different denominators and should be interpreted separately.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="story-section" id="methods">
-      <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">Methods, sources &amp; limits</p>
-          <h2>What the analysis can—and cannot—say</h2>
-          <p>The maps connect datasets at block-group scale. The results are useful for describing spatial overlap and identifying questions for further study.</p>
-        </div>
-
-        <div class="methods">
-          <article class="method-card">
-            <h3>Study area and proximity</h3>
-            <p>Shoreline communities are census block groups intersecting a 1 km buffer around the mapped Bay shoreline. A block group is classified near marsh if it lies within 1 km of a modeled Marsh Unit; subembayment is assigned by nearest mapped subembayment geometry.</p>
-          </article>
-          <article class="method-card">
-            <h3>Wave attenuation</h3>
-            <p>For modeled units, attenuation is offshore 100-year wave height minus wave height at the back of the marsh. Each block group receives the average value for modeled units within 1 km. Where no modeled unit is nearby, the analysis assigns 0% modeled attenuation.</p>
-          </article>
-          <article class="method-card">
-            <h3>Community characteristics</h3>
-            <p>BCDC block-group estimates are summed within each group before dividing by total population or households. Vulnerability percentages count residents living in block groups ranked high or highest; they are not individual-level vulnerability classifications.</p>
-          </article>
-          <article class="method-card">
-            <h3>Flood exposure</h3>
-            <p>BCDC’s precomputed home-exposure fields are used at multiple total water levels and for the FEMA 100-year exposure comparison. The analysis does not model parcel inundation or estimate flood depth on land.</p>
-          </article>
-        </div>
-
-        <aside class="limitations">
-          <h3>Important limitations</h3>
-          <ul>
-            <li>Proximity within 1 km does not establish that a marsh is directly in front of a community or reduces its flood exposure.</li>
-            <li>Only 178 of 805 Marsh Units had usable modeled wave heights; unmodeled marshes are not evidence of zero physical protection.</li>
-            <li>Some block groups have FEMA exposure counts greater than the unresolved residential total. Treat those records as a data consistency issue, not literal rates above 100%.</li>
-            <li>The source housing exposure is based on 2010 housing stock and should not be presented as current conditions.</li>
-            <li>The priority thresholds (10% exposure and 50% attenuation) are analyst-selected and have not been validated.</li>
-            <li>This is not a causal analysis and does not quantify the flood reduction or restoration benefit provided by marshes.</li>
-          </ul>
-        </aside>
-
-        <h3 style="margin-top:42px">Data sources</h3>
+        <div class="section-heading"><p class="section-kicker">02 · Data Sources and Cleaning</p><h2>Raw datasets</h2><p>The analysis combines community, marsh, wave, and shoreline information from these sources.</p></div>
         <div class="sources">
           <div class="source"><strong>Community Vulnerability (BCDC 2020)</strong><a href="https://data.ca.gov/@san-francisco-bay-conservation-and-development-commission/community-vulnerability-bcdc-2020" target="_blank" rel="noopener">California Open Data ↗</a></div>
           <div class="source"><strong>Baylands Resilience Metrics v1.2</strong><a href="https://www.sfei.org/data/baylands-resilience-metrics" target="_blank" rel="noopener">San Francisco Estuary Institute ↗</a></div>
           <div class="source"><strong>Baylands Habitat Map 2020 v1.3</strong><a href="https://www.sfei.org/data/baylands-habitat-map-2020-bhm-2020-version-13-gis-data" target="_blank" rel="noopener">SFEI / Wetlands Regional Monitoring Program ↗</a></div>
           <div class="source"><strong>SF Bay Shore Inventory, BHM2020 update</strong><a href="https://www.sfei.org/data/sf-bay-shore-inventory-gis-data" target="_blank" rel="noopener">San Francisco Estuary Institute ↗</a></div>
         </div>
+        <h2 style="margin-top:42px">Cleaning</h2>
+        <p>Spatial datasets are prepared in a common projected coordinate system and distance units for analysis. Raw inputs are preserved; processed GeoParquet files are written under <code>data/processed/</code>. The Community Vulnerability layer is converted to GeoParquet without changing its attributes or geometry.</p>
+      </div>
+    </section>
 
-        <div class="download-links" aria-label="Project data and code">
-          <a class="button" href="outputs/tables/community_comparison.csv">Community comparison data</a>
-          <a class="button" href="outputs/tables/wave_attenuation_by_subembayment.csv">Wave attenuation data</a>
-          <a class="button" href="outputs/tables/priority_communities.csv">Priority-screen results</a>
-          <a class="button" href="README.md">Project README &amp; run instructions</a>
+    <section class="story-section" id="methods">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">03 · Methods</p><h2>Spatial comparison and screening</h2><p>The analysis connects datasets at block-group scale to describe spatial overlap.</p></div>
+        <div class="methods">
+          <article class="method-card"><h3>Study area and proximity</h3><p>Shoreline communities are census block groups intersecting a 1 km buffer around the mapped Bay shoreline. A block group is classified near marsh if it lies within 1 km of a modeled Marsh Unit; subembayment is assigned by nearest mapped subembayment geometry.</p></article>
+          <article class="method-card"><h3>Wave attenuation</h3><p>For modeled units, attenuation is offshore 100-year wave height minus wave height at the back of the marsh. Each block group receives the average value for modeled units within 1 km. Where no modeled unit is nearby, the analysis assigns 0% modeled attenuation.</p></article>
+          <article class="method-card"><h3>Community characteristics</h3><p>BCDC block-group estimates are summed within each group before dividing by total population or households. Vulnerability percentages count residents living in block groups ranked high or highest; they are not individual-level vulnerability classifications.</p></article>
+          <article class="method-card"><h3>Flood exposure</h3><p>BCDC’s precomputed home-exposure fields are used at multiple total water levels and for the FEMA 100-year exposure comparison. The analysis does not model parcel inundation or estimate flood depth on land.</p></article>
         </div>
+        <div class="priority-copy" style="margin-top:24px"><h3>Priority screen</h3><p>Each block group receives one point for each condition met: at least 10% of 2010 homes are in the FEMA 100-year exposure field; BCDC vulnerability rank is high or highest; and nearby average modeled attenuation is below 50%. Block groups scoring 3 are highlighted. These thresholds are choices for screening, not scientific cut points.</p></div>
+      </div>
+    </section>
+
+    <section class="story-section" id="results">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">04 · Results</p><h2>People, marshes, and exposure along the shoreline</h2><p>The analysis identifies 1,354 block groups within 1 km of mapped shoreline, representing about 2.19 million residents. Demographic percentages use source population or household estimates, depending on the measure.</p></div>
+        <div class="insight-grid">
+          <div class="insight"><span class="label">High or highest vulnerability</span><strong>33.0% vs 24.6%</strong><p>Share of residents in shoreline block groups compared with all Bay Area block groups.</p></div>
+          <div class="insight"><span class="label">People of color</span><strong>65.4% vs 60.2%</strong><p>Share of residents in shoreline block groups compared with the Bay-wide baseline.</p></div>
+          <div class="insight"><span class="label">Renter households</span><strong>50.6% vs 44.0%</strong><p>Share of households in shoreline block groups compared with the Bay-wide baseline.</p></div>
+        </div>
+        <figure class="figure"><img src="outputs/figures/community_comparison.png" alt="Demographic and vulnerability measures across marsh-proximity groups and the Bay Area." loading="lazy"><figcaption><strong>Community comparison.</strong> Shoreline block groups are grouped by marsh proximity. Demographic measures are aggregated from source counts; limited-English and renter measures use households as the denominator.</figcaption></figure>
+        <h3 style="margin-top:44px">Modeled wave attenuation</h3><p>Attenuation is calculated for each modeled Marsh Unit as offshore 100-year wave height minus the height at the back of the marsh. 178 of 805 Marsh Units had usable wave-height records.</p>
+        <figure class="figure"><div class="viz-frame"><iframe src="outputs/maps/marsh_wave_attenuation_map.html" title="Interactive map of modeled marsh wave attenuation and nearby shoreline communities" loading="lazy"></iframe></div><figcaption><strong>Modeled wave reduction.</strong> Shoreline block groups are colored by their average modeled attenuation nearby. Red outlines mark block groups selected by the exploratory priority screen.</figcaption><div class="figure-links"><a href="outputs/maps/marsh_wave_attenuation_map.html" target="_blank" rel="noopener">Open interactive map ↗</a></div></figure>
+        <figure class="figure"><img src="outputs/figures/wave_attenuation_by_subembayment.png" alt="Median modeled 100-year wave heights offshore and at the back of marsh units in five subembayments." loading="lazy"><figcaption><strong>Median modeled wave heights by subembayment.</strong> Differences between paired bars show median height reduction in feet.</figcaption></figure>
+        <h3 style="margin-top:44px">Residential flood exposure</h3><p>BCDC’s block-group estimates describe 2010 homes exposed at a set of total water levels. At 108 inches above average high tide, 35.1% of homes are estimated exposed in shoreline block groups near a modeled Marsh Unit, compared with 14.7% where no marsh is within 1 km. This association is not a measure of marsh protection.</p>
+        <figure class="figure"><img src="outputs/figures/homes_exposed_by_water_level.png" alt="Percentage of homes exposed at increasing total water levels by marsh proximity." loading="lazy"><figcaption><strong>Share of homes exposed as water level rises.</strong> These are precomputed exposure estimates for 2010 housing stock, not parcel-level inundation or observed flood outcomes.</figcaption></figure>
+        <figure class="figure"><div class="viz-frame large-viz"><iframe src="outputs/maps/flood_exposure_animation.html" title="Animated map of block groups meeting the home-exposure threshold at increasing BCDC water levels" loading="lazy"></iframe></div><figcaption><strong>Flood exposure animation.</strong> The animation marks communities where at least 10% of homes are estimated exposed at each water level. Population counts represent people living in those block groups, not a count of people whose own homes flood.</figcaption><div class="figure-links"><a href="outputs/maps/flood_exposure_animation.html" target="_blank" rel="noopener">Open flood exposure animation ↗</a></div></figure>
+        <h3 style="margin-top:44px">Priority screen</h3>
+        <div class="priority-grid"><figure class="figure" style="margin:0"><img src="outputs/figures/priority_communities_by_subembayment.png" alt="Residents living in communities meeting all three priority-screen criteria, by Bay subembayment." loading="lazy"><figcaption><strong>Residents in selected block groups, by subembayment.</strong> This does not estimate how many residents or homes would benefit from restoration.</figcaption></figure><figure class="figure" style="margin:0"><img src="outputs/figures/comparison_by_subembayment.png" alt="Comparison of marsh presence, vulnerability and FEMA exposure by subembayment." loading="lazy"><figcaption><strong>Three patterns by subembayment.</strong> Measures have different denominators and should be interpreted separately.</figcaption></figure></div>
+        <div class="download-links" aria-label="Project data"><a class="button" href="outputs/tables/community_comparison.csv">Community comparison data</a><a class="button" href="outputs/tables/wave_attenuation_by_subembayment.csv">Wave attenuation data</a><a class="button" href="outputs/tables/priority_communities.csv">Priority-screen results</a></div>
+      </div>
+    </section>
+
+    <section class="story-section" id="limitations">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">05 · Limitations and Future Work</p></div>
+        <div class="limitations"><ul>
+          <li>Proximity within 1 km does not establish that a marsh is directly in front of a community or reduces its flood exposure.</li>
+          <li>Only 178 of 805 Marsh Units had usable modeled wave heights; unmodeled marshes are not evidence of zero physical protection.</li>
+          <li>Some block groups have FEMA exposure counts greater than the unresolved residential total. Treat those records as a data consistency issue, not literal rates above 100%.</li>
+          <li>The source housing exposure is based on 2010 housing stock and should not be presented as current conditions.</li>
+          <li>The priority thresholds (10% exposure and 50% attenuation) are analyst-selected and have not been validated.</li>
+          <li>This is not a causal analysis and does not quantify the flood reduction or restoration benefit provided by marshes.</li>
+        </ul></div>
+        <h3 style="margin-top:32px">Future work</h3><p>[Placeholder]</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="ai-disclosure"><div class="wrap"><div class="section-heading"><p class="section-kicker">06 · AI Disclosure</p><h2>Use of AI tools</h2><p>Cursor and Codex were used to help with Git commands, debugging, and initial help with reading and writing Parquet files.</p></div></div></section>
+
+    <section class="story-section" id="references">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">07 · References</p></div>
+        <h2>Datasets</h2>
+        <ol class="reference-list">
+          <li>San Francisco Bay Conservation and Development Commission. (2020). <em>Community Vulnerability (BCDC 2020)</em> [Data set]. California Open Data. <a href="https://lab.data.ca.gov/dataset/community-vulnerability-bcdc-2020" target="_blank" rel="noopener">Dataset page</a>.</li>
+          <li>San Francisco Estuary Institute. (2025). <em>Baylands Resilience Metrics</em> (Version 1.2) [Data set]. <a href="https://www.sfei.org/data/baylands-resilience-metrics" target="_blank" rel="noopener">Dataset page</a>.</li>
+          <li>Wetlands Regional Monitoring Program. (2025). <em>Baylands Habitat Map 2020</em> (Version 1.3) [Data set]. <a href="https://www.sfei.org/data/baylands-habitat-map-2020-bhm-2020-version-13-gis-data" target="_blank" rel="noopener">Dataset page</a>.</li>
+          <li>San Francisco Estuary Institute. (2025). <em>SFEI Bay Shore Inventory BHM2020 Update v1</em> [Data set]. <a href="https://www.sfei.org/data/sf-bay-shore-inventory-gis-data" target="_blank" rel="noopener">Dataset page</a>.</li>
+        </ol>
+        <h2 style="margin-top:36px">Literature</h2>
+        <ol class="reference-list">
+          <li>Taylor-Burns, R. M., Nederhoff, K., Lacy, J. R., &amp; Barnard, P. L. (2023). The influence of vegetated marshes on wave transformation in sheltered estuaries. <em>Coastal Engineering, 184</em>, Article 104346. <a href="https://doi.org/10.1016/j.coastaleng.2023.104346" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2023.104346</a>.</li>
+          <li>Lopez-Arias, F., Maza, M., Lara, J. L., &amp; Losada, I. J. (2023). A new predictive tool for modeling wave attenuation produced by saltmarshes in SWAN based on standing biomass. <em>Coastal Engineering, 185</em>, Article 104380. <a href="https://doi.org/10.1016/j.coastaleng.2023.104380" target="_blank" rel="noopener">https://doi.org/10.1016/j.coastaleng.2023.104380</a>.</li>
+        </ol>
+        <div class="download-links"><a class="button" href="README.md">Project README &amp; run instructions</a></div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p><strong>CYPLAN 101 · Final Project · Group 13</strong><br>San Francisco Bay Area</p>
-      <p><a href="README.md">Project documentation</a> · <a href="https://github.com/alexchang0/cp101_group_13_final_project_fa26/tree/main/src" target="_blank" rel="noopener">Analysis scripts ↗</a></p>
-    </div>
-  </footer>
+  <footer><div class="wrap"><p><strong>CYPLAN 101 · Final Project · Group 13</strong><br>Alex Chang · Nick Choy · Ronit Jain<br>San Francisco Bay Area</p><p><a href="https://github.com/alexchang0/cp101_group_13_final_project_fa26" target="_blank" rel="noopener">GitHub repository ↗</a></p></div></footer>
 </body>
 </html>

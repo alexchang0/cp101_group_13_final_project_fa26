@@ -51,5 +51,17 @@ m = Map([block_layer, marsh_layer], basemap=MaplibreBasemap(style=CartoStyle.Pos
 
 maps = root / "outputs/maps"
 maps.mkdir(parents=True, exist_ok=True)
-m.to_html(maps / "marsh_wave_attenuation_map.html")
+output_path = maps / "marsh_wave_attenuation_map.html"
+m.to_html(output_path)
+
+# color key
+items = [("No modeled marsh within 1 km", [220, 220, 220]), ("Small wave reduction", Blues_9.colors[1]), ("Medium", Blues_9.colors[4]), ("Large", Blues_9.colors[8]), ("Marsh with wave data", [35, 139, 69]), ("Priority community (outline)", [200, 30, 30])]
+dots = ""
+for label, c in items:
+    dots += f'<span style="margin-right:14px"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;background:rgb({c[0]},{c[1]},{c[2]})"></span>{label}</span>'
+
+# lonboard legend
+html = output_path.read_text()
+html = html.replace("<body>", f'<body><div style="font-size:13px;margin:4px 0">{dots}</div>')
+output_path.write_text(html)
 print("saved map")

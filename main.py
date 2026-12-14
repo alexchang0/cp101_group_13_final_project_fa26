@@ -12,6 +12,7 @@ PIPELINE = [
     "wave_attenuation.py",
     "shoreline_communities.py",
     "compare_communities.py",
+    "vulnerability_by_marsh.py",
     "priority_index.py",
     "map_wave_attenuation.py",
     "map_flood_exposure.py",

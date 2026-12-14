@@ -18,19 +18,19 @@ print("block groups in the Bay Area:", len(blocks))
 
 # 1. shoreline communities: block groups that touch a 1 km buffer around the shoreline
 shore_buffer = gpd.GeoDataFrame(geometry=shore.buffer(distance), crs=shore.crs)
-near_shore = gpd.sjoin(blocks, shore_buffer).index
+near_shore = gpd.sjoin(blocks, shore_buffer, predicate="intersects").index
 blocks = blocks[blocks.index.isin(near_shore)].reset_index(drop=True)
 print("shoreline block groups:", len(blocks))
 
 # 2. near a marsh: any tidal marsh unit within 1 km, even ones SFEI did not model waves for
 marshes = metrics[metrics["Unit_Type"] == "Marsh Unit"]
 marsh_buffer = gpd.GeoDataFrame(geometry=marshes.buffer(distance), crs=marshes.crs)
-near_marsh = gpd.sjoin(blocks, marsh_buffer).index
+near_marsh = gpd.sjoin(blocks, marsh_buffer, predicate="intersects").index
 blocks["near_marsh"] = blocks.index.isin(near_marsh)
 
 # 3. attenuation: average of the modeled marshes within 1 km
 wave_buffer = gpd.GeoDataFrame(waves[["attenuation_ft", "attenuation_pct"]], geometry=waves.buffer(distance), crs=waves.crs)
-hits = gpd.sjoin(blocks[["GEOID", "geometry"]], wave_buffer)
+hits = gpd.sjoin(blocks[["GEOID", "geometry"]], wave_buffer, predicate="intersects")
 by_block = hits.groupby("GEOID").agg(modeled_marshes=("attenuation_ft", "count"), attenuation_ft=("attenuation_ft", "mean"), attenuation_pct=("attenuation_pct", "mean"))
 blocks = blocks.merge(by_block, on="GEOID", how="left")
 

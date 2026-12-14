@@ -4,22 +4,14 @@
 
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import geopandas as gpd
 
 root = Path(__file__).resolve().parents[1]
 metrics = gpd.read_parquet(root / "data/processed/cleaned_baylands_resilience_metrics.parquet")
 
-columns = {
-    "MEAN_MAX_Output_Wave_Height": "wave_offshore_ft",
-    "MEAN_MEAN_Mudflat_Edge_Wave_Height": "wave_marsh_edge_ft",
-    "MEAN_MIN_Output_Wave_Height": "wave_back_of_marsh_ft",
-    "MEAN_RANGE_Marsh_Width": "marsh_width_ft",
-    "MEAN_MEAN_Marsh_Width_Needed": "extra_width_ft",
-    "MEDIAN_Mudflat_Contribution": "mudflat_pct",
-}
+columns = {"MEAN_MAX_Output_Wave_Height": "wave_offshore_ft", "MEAN_MEAN_Mudflat_Edge_Wave_Height": "wave_marsh_edge_ft", "MEAN_MIN_Output_Wave_Height": "wave_back_of_marsh_ft",
+           "MEAN_RANGE_Marsh_Width": "marsh_width_ft", "MEAN_MEAN_Marsh_Width_Needed": "extra_width_ft", "MEDIAN_Mudflat_Contribution": "mudflat_pct"}
 waves = metrics[["OLU_ID", "OLU_Name", "Subembayment_Name", "Majority_Class", "geometry"] + list(columns)]
 waves = waves.rename(columns=columns)
 
@@ -35,22 +27,12 @@ waves["attenuation_pct"] = waves["attenuation_ft"] / waves["wave_offshore_ft"] *
 print("marsh units with wave data:", len(waves))
 print(waves[["wave_offshore_ft", "wave_back_of_marsh_ft", "attenuation_ft", "attenuation_pct"]].describe().round(2))
 
-by_bay = waves.groupby("Subembayment_Name").agg(
-    units=("attenuation_ft", "count"),
-    wave_offshore_ft=("wave_offshore_ft", "median"),
-    wave_back_of_marsh_ft=("wave_back_of_marsh_ft", "median"),
-    attenuation_ft=("attenuation_ft", "median"),
-    attenuation_pct=("attenuation_pct", "median"),
-).round(2)
+by_bay = waves.groupby("Subembayment_Name").agg(units=("attenuation_ft", "count"), wave_offshore_ft=("wave_offshore_ft", "median"), wave_back_of_marsh_ft=("wave_back_of_marsh_ft", "median"),
+    attenuation_ft=("attenuation_ft", "median"), attenuation_pct=("attenuation_pct", "median")).round(2)
 print(by_bay)
 
-by_olu = waves.groupby(["OLU_ID", "OLU_Name"]).agg(
-    units=("attenuation_ft", "count"),
-    wave_offshore_ft=("wave_offshore_ft", "median"),
-    wave_back_of_marsh_ft=("wave_back_of_marsh_ft", "median"),
-    attenuation_ft=("attenuation_ft", "median"),
-    attenuation_pct=("attenuation_pct", "median"),
-).round(2).reset_index()
+by_olu = waves.groupby(["OLU_ID", "OLU_Name"]).agg(units=("attenuation_ft", "count"), wave_offshore_ft=("wave_offshore_ft", "median"), wave_back_of_marsh_ft=("wave_back_of_marsh_ft", "median"),
+    attenuation_ft=("attenuation_ft", "median"), attenuation_pct=("attenuation_pct", "median")).round(2).reset_index()
 
 tables = root / "outputs/tables"
 tables.mkdir(parents=True, exist_ok=True)

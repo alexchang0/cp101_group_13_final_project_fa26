@@ -1,4 +1,4 @@
-water_level,Not flooding yet,"Flooding, no marsh in front","Flooding, marsh in front"
+water_level,Not flooding yet,"Flooding, no modeled marsh in front","Flooding, modeled marsh in front"
 12 inches,2115880.0,44906.0,32528.0
 24 inches,2092179.0,57455.0,43680.0
 36 inches,2001120.0,110016.0,82178.0

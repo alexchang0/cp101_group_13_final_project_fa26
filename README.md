@@ -187,6 +187,7 @@ Compares marsh protection and flood exposure for high vulnerability communities 
 
 - `outputs/tables/protection_by_vulnerability.csv`
 - `outputs/tables/distance_check.csv`
+- `outputs/figures/protection_by_vulnerability.png`
 
 ### Step 6: Priority Index
 

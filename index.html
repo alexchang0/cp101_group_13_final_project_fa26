@@ -166,7 +166,7 @@
       <a class="brand" href="#top">SAN FRANCISCO BAY MARSHES</a>
       <div class="navlinks">
         <a href="#introduction">Introduction</a><a href="#data">Data</a><a href="#methods">Methods</a>
-        <a href="#results">Results</a><a href="#limitations">Limitations</a>
+        <a href="#results">Results</a><a href="#limitations">Limitations</a><a href="#reproducibility">Reproducibility</a>
       </div>
     </div>
   </nav>
@@ -198,10 +198,10 @@
           <p>How does modeled marsh wave attenuation vary across San Francisco Bay, and how does it spatially relate to shoreline community vulnerability and residential flood exposure?</p>
         </div>
         <h3 style="margin-top:30px">Background and motivation</h3>
-        <p>Due to the sea levels rising in the San Francisco Bay Area, we see threats that are posed that have a significant impact on the communities that live in the area along with their housing and infrastructure. One way that these waves are currently being protected are from natural tidal marshes that help reduce the impact of incoming waves. However, the biggest issue is due to the variability with the tidal marshes across the Bay Area, we see that their ability to reduce wave's height is dependent on where these tidal marshes are located and even then, this does not necessarily mean that there is a lower residential flood exposure. In addition, the communities that are living on these shorelines differ in social vulnerability and their capacity to prepare for and recover from floods varies. Examining all these factors together, this will allow us a better understanding of which areas are more vulnerable than others.</p>
+        <p>Due to rising sea levels in the San Francisco Bay Area, we see significant threats that have a major impact on the communities living in the area, along with their housing and infrastructure. One way that these communities are currently being protected is through natural tidal marshes, which help reduce the impact of incoming waves. However, the biggest issue is that, due to the variability of tidal marshes across the Bay Area, their ability to reduce wave heights depends on where these tidal marshes are located. Even then, this does not necessarily mean that there is lower residential flood exposure. In addition, the communities living along these shorelines differ in social vulnerability, and their capacity to prepare for and recover from floods varies. Examining all these factors together will allow us to gain a better understanding of which areas are more vulnerable than others in terms of flood risk and marsh protection.</p>
         <h3 style="margin-top:30px">Study area and scope</h3>
-        <p>With our research, we decided to cover the nine San Francisco Bay Area counties, mainly prioritizing the 1,354 census block groups that represent the 2.19M residents that live in those areas. Some of the datasets we gathered include the 2020 Baylands Habitat Map, BCDC's 2020 Community Vulnerability dataset, SFEI's 2025 Baylands Resilience Metrics dataset, and residential flood exposure estimates based on the 2010 housing stock.</p>
-        <p>We chose these census block groups because they were able to maintain sufficient data availability while providing us with more localized demographic information. By using different geographic boundaries and aggregation scales, we realized that this could change the patterns that we observed.</p>
+        <p>With our research, we decided to cover the nine San Francisco Bay Area counties, mainly prioritizing the 1,354 census block groups that represent the 2.19M residents that live in those areas. The datasets we gathered include the 2020 Baylands Habitat Map, BCDC's 2020 Community Vulnerability dataset, SFEI's 2025 Baylands Resilience Metrics dataset, and residential flood exposure estimates based on the 2010 housing stock.</p>
+        <p>We acknowledge that there is no way, using the available data, to fully capture the direct impact marshes have on flood risk reduction. Instead, this project uses modeled wave attenuation and residential flood exposure as proxies to examine <i>potential</i> flood risk reduction by marshes, and any spatial correlations with community vulnerability.</p>
         <h3 style="margin-top:30px">Planning relevance</h3>
         <p>Our plan with this research is to ultimately be a resource for regional planners, coastal restoration organizations and local governments in identifying adaptation priorities. With our findings, we hope to explain why marsh proximity is not enough to address the flood risk and rather explain the environmental conditions that must be considered alongside residential flood exposure and social vulnerability.</p>
       </div>
@@ -217,8 +217,19 @@
           <div class="source"><strong>Baylands Habitat Map 2020 v1.3</strong><a href="https://www.sfei.org/data/baylands-habitat-map-2020-bhm-2020-version-13-gis-data" target="_blank" rel="noopener">SFEI / Wetlands Regional Monitoring Program ↗</a></div>
           <div class="source"><strong>SF Bay Shore Inventory, BHM2020 update</strong><a href="https://www.sfei.org/data/sf-bay-shore-inventory-gis-data" target="_blank" rel="noopener">San Francisco Estuary Institute ↗</a></div>
         </div>
-        <h2 style="margin-top:42px">Cleaning</h2>
-        <p>Spatial datasets are prepared in a common projected coordinate system and distance units for analysis. Raw inputs are preserved; processed GeoParquet files are written under <code>data/processed/</code>. The Community Vulnerability layer is converted to GeoParquet without changing its attributes or geometry.</p>
+        <h3 style="margin-top:42px">Cleaning</h3>
+        <p>All spatial datasets were aligned to EPSG:26910 (NAD83 / UTM Zone 10N), a commonly used coordinate reference system for environmental analysis in the San Francisco Bay Area. Because it uses meters rather than degrees, it supports distance calculations such as our 1 km shoreline and marsh proximity buffers. Using a common CRS across all datasets ensures that they align during spatial joins.</p>
+        <p>For the Community Vulnerability dataset, we kept all 4,750 block groups: all GEOIDs were present, unique, and 12 digits, and all 4,750 FEMA 100 exposure values were nonnegative and nonmissing. Thirty-six block groups already had <code>socVulnRank</code> recorded as “Not Calculated,” so we retained that source value rather than assigning a rank. In 17 block groups, <code>SUM_res_units_2010_exp_FEMA100</code> (residential units exposed to FEMA 100-year flooding) exceeded <code>SUM_total_residential_units_201</code>. We flagged and retained these records; although most differences were less than one residential unit, the source documentation does not confirm that the comparison field represents total housing stock.</p>
+        <p>We filtered the Baylands Habitat Map from 168,511 features to 96,280 tidal-marsh polygons, removing 72,231 non-tidal records because our research focuses on tidal marshes. We repaired 1,009 invalid tidal-marsh geometries so they could be used reliably in spatial operations. No tidal-marsh records had missing or empty geometries.</p>
+        <p>For the Baylands Resilience Metrics dataset, we repaired 67 invalid geometries among 1,968 analysis units, retaining all 805 Marsh Units and 1,163 Diked Bayland Units. No records had missing or empty geometries.</p>
+        <p>The Bay Shore Inventory had 10,762 records, all of which we retained because none had invalid, missing, or empty geometries.</p>
+        <p>We processed all datasets as GeoParquet files for efficient storage and speed.</p>
+        <h3 style="margin-top:30px">Dark Data/Data Limitations</h3>
+        <p>Some limitations of the datasets include: lack of current residential counts, flood depth and durations, future housing distribution, and most importantly, direct evidence of marshes being the reason for flood risk reduction (instead of other methods, like levees and dams). Additionally, only 178 of 805 Marsh Units had usable modeled wave heights, limiting the coverage of our attenuation analysis.</p>
+        <p>We can use David Hand's Dark Data types to help better describe/label our specific types of missing data:</p>
+        <p><strong>DD-1 (Data We Know are Missing):</strong> Missing wave heights and our 36 "Not Calculated" vulnerability records. Essentially, an empty/missing field in a dataset recognizes it should be there, but it isn't.</p>
+        <p><strong>DD-2 (Data We Don't Know are Missing):</strong> Informal flood impacts, undocumented residents, and unmapped marsh conditions can potentially be absent from the data.</p>
+        <p><strong>DD-5 (Missing What Matters):</strong> FEMA flood exposure estimates, marsh proximity to block groups, and modeled wave heights (for wave attenuation) are all proxies that cannot fully capture flood risk, or the reduction of it by marshes alone.</p>
       </div>
     </section>
 
@@ -277,11 +288,45 @@
       </div>
     </section>
 
-    <section class="story-section" id="ai-disclosure"><div class="wrap"><div class="section-heading"><p class="section-kicker">06 · AI Disclosure</p><h2>Use of AI tools</h2><p>Cursor and Codex were used to help with Git commands, debugging, and initial help with reading and writing Parquet files.</p></div></div></section>
+    <section class="story-section" id="reproducibility">
+      <div class="wrap">
+        <div class="section-heading"><p class="section-kicker">06 · Reproducibility</p><h2>Run the analysis</h2></div>
+        <p>To reproduce our analysis, clone the <a href="https://github.com/alexchang0/cp101_group_13_final_project_fa26" target="_blank" rel="noopener">project GitHub repository</a>. Raw data files are not included in the repository due to GitHub file size limitations, so download <code>raw.zip</code> from our <a href="https://drive.google.com/drive/folders/1QnaMeTZ5n4VgfJnbUcf0XkPHmH2FnAhk?usp=sharing" target="_blank" rel="noopener">Google Drive folder</a> and extract it into the repository’s <code>data/</code> directory. Ensure that the resulting path is <code>data/raw/</code>, not <code>data/raw/raw/</code>, and don't edit the geodatabase directory names and contents. Another option is to download the files directly from their sources using the links in section 02 or our <a href="README.md">README</a>.</p>
+        <p>The project repository requires Python 3.12. From the root directory, create a virtual environment and install the dependencies in <code>requirements.txt</code>. On macOS or Linux, use <code>python3.12 -m venv .venv</code>, then install the requirements with <code>.venv/bin/python -m pip install -r requirements.txt</code>. On Windows, use <code>py -3.12 -m venv .venv</code> and the environment’s Python executable under <code>.venv\Scripts\</code> to install the requirements.</p>
+        <p>Run the full analysis pipeline from the repository root with <code>.venv/bin/python main.py</code> (on Windows, <code>.\.venv\Scripts\python.exe main.py</code>). The pipeline cleans the data, calculates wave attenuation, identifies shoreline communities, compares communities, creates the priority screen, and generates the maps using scripts and methods from the src/ directory. Processed data are written to <code>data/processed/</code>; generated tables, figures, and interactive maps are saved under <code>outputs/</code>. The <a href="README.md">README</a> contains more detailed setup instructions and details about workflow outputs.</p>
+        <h3 style="margin-top:30px">Repository Structure</h3>
+        <pre style="overflow-x:auto; margin:18px 0 0; padding:20px; background:#f3f6f2; border-left:3px solid var(--green); color:var(--ink); font-size:.84rem; line-height:1.55"><code>cp101_group_13_final_project_fa26/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── outputs/
+│   ├── figures/
+│   ├── maps/
+│   └── tables/
+├── src/
+│   ├── clean_data.py
+│   ├── wave_attenuation.py
+│   ├── shoreline_communities.py
+│   ├── compare_communities.py
+│   ├── priority_index.py
+│   ├── map_wave_attenuation.py
+│   └── map_flood_exposure.py
+├── .gitignore
+├── index.html
+├── main.py
+├── README.md
+└── requirements.txt</code></pre>
+      </div>
+    </section>
+
+    <section class="story-section" id="ai-disclosure"><div class="wrap"><div class="section-heading"><p class="section-kicker">07 · AI Disclosure</p><h2>Use of AI tools</h2>
+      <p>Cursor and Codex were used to help with Git commands, debugging syntax errors, initial help with reading raw data files, and reading/writing GeoParquet files. They were also used to help with website formatting and design, specifically with displaying interactive maps and tables.</p>
+      </div></div>
+    </section>
 
     <section class="story-section" id="references">
       <div class="wrap">
-        <div class="section-heading"><p class="section-kicker">07 · References</p></div>
+        <div class="section-heading"><p class="section-kicker">08 · References</p></div>
         <h2>Datasets</h2>
         <ol class="reference-list">
           <li>San Francisco Bay Conservation and Development Commission. (2020). <em>Community Vulnerability (BCDC 2020)</em> [Data set]. California Open Data. <a href="https://lab.data.ca.gov/dataset/community-vulnerability-bcdc-2020" target="_blank" rel="noopener">Dataset page</a>.</li>

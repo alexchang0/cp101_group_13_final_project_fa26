@@ -215,7 +215,6 @@ The repository should have the following structure after completing the setup an
 
 ```text
 cp101_group_13_final_project_fa26/
-├── .venv/
 ├── data/
 │   ├── raw/
 │   └── processed/
@@ -233,6 +232,7 @@ cp101_group_13_final_project_fa26/
 │   └── map_flood_exposure.py
 ├── .gitignore
 ├── index.html
+├── main.py
 ├── README.md
 └── requirements.txt
 ```

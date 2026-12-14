@@ -321,17 +321,7 @@ Virtual environment executable paths differ by operating system:
 
 Use the commands corresponding to your operating system.
 
-## 8. Earlier Exploratory Scripts
-
-The following scripts were used during earlier stages of the project and are not part of the main analysis pipeline:
-
-- `src/inspect_data.py`
-- `src/plot_marsh_area_by_class.py`
-- `src/plot_shoreline_by_marsh_proximity.py`
-- `src/plot_wave_height_by_connectivity.py`
-- `src/analyze_community_vulnerability.py` (reads `data/processed/cleaned_community_vulnerability.parquet`)
-
-## 9. Reproducibility
+## 8. Reproducibility
 
 To reproduce the analysis from a fresh clone:
 

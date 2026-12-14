@@ -1,5 +1,5 @@
 # Animated map: as the water rises from 12 to 108 inches, which shoreline communities flood
-# with a modeled marsh in front of them and which flood without one (BCDC flood exposure, 2010 homes).
+# with a modeled marsh within 1 km and which flood without one (BCDC flood exposure, 2010 homes).
 # Run shoreline_communities.py first.
 
 from pathlib import Path
@@ -23,7 +23,7 @@ shapes["geometry"] = shapes.orient_polygons(exterior_cw=True)  # plotly needs th
 
 # for each water level, sort every community into one of three groups:
 # not flooding yet (under 10% of homes exposed, same cutoff as the priority index),
-# flooding with a modeled marsh in front, or flooding with no modeled marsh in front
+# flooding with a modeled marsh within 1 km, or flooding with no modeled marsh within 1 km
 levels = ["12", "24", "36", "48", "52", "66", "77", "84", "96", "108"]
 protected = blocks["marsh_group"] == "Marsh with wave data"
 tables = []
@@ -31,8 +31,8 @@ for level in levels:
     homes = blocks["SUM_res_units_2010_exp_" + level] / blocks["SUM_total_residential_units_201"] * 100
     flooding = homes >= 10
     status = pd.Series("Not flooding yet", index=blocks.index)
-    status[flooding & protected] = "Flooding, modeled marsh in front"
-    status[flooding & ~protected] = "Flooding, no modeled marsh in front"
+    status[flooding & protected] = "Flooding, modeled marsh within 1 km"
+    status[flooding & ~protected] = "Flooding, no modeled marsh within 1 km"
     table = pd.DataFrame({"GEOID": blocks["GEOID"], "water_level": level + " inches", "status": status, "homes_exposed_pct": homes.clip(upper=100).round(1),
                           "people": blocks["estimate_totPop"], "bay": blocks["subembayment"], "vulnerability": blocks["socVulnRank"]})
     tables.append(table)
@@ -43,11 +43,11 @@ people = long.groupby(["water_level", "status"], sort=False)["people"].sum().uns
 print(people)
 people.to_csv(root / "outputs/tables/people_flooding_by_protection.csv")
 
-colors = {"Not flooding yet": "#dddddd", "Flooding, modeled marsh in front": "#2171b5", "Flooding, no modeled marsh in front": "#c8102e"}
+colors = {"Not flooding yet": "#dddddd", "Flooding, modeled marsh within 1 km": "#2171b5", "Flooding, no modeled marsh within 1 km": "#c8102e"}
 fig = px.choropleth(long, geojson=shapes.set_index("GEOID").geometry.__geo_interface__, locations="GEOID", color="status", color_discrete_map=colors,
                     category_orders={"status": list(colors)}, animation_frame="water_level", hover_data=["bay", "vulnerability", "homes_exposed_pct", "people"],
                     labels={"status": "", "water_level": "Water level", "bay": "Bay", "vulnerability": "Social vulnerability", "homes_exposed_pct": "Homes exposed (%)", "people": "People"}, height=700,
-                    title="As the water rises, which communities flood with a modeled marsh in front and which flood without one<br><sup>Shoreline communities, BCDC total water levels. Flooding = 10% or more of homes exposed. Press play.</sup>")
+                    title="As the water rises, which communities flood with a modeled marsh within 1 km and which flood without one<br><sup>Shoreline communities, BCDC total water levels. Flooding = 10% or more of homes exposed. Press play.</sup>")
 fig.update_geos(fitbounds="locations", visible=False)  # zoom to the Bay and hide the world map
 fig.update_traces(marker_line_width=0)
 

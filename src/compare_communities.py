@@ -55,6 +55,10 @@ for name in sorted(shore["subembayment"].unique()):
     row["behind_modeled_marsh_pct"] = df.loc[df["marsh_group"] == "Marsh with wave data", "estimate_totPop"].sum() / row["people"] * 100
     row["avg_wave_reduction_pct"] = (df["attenuation_pct"] * df["estimate_totPop"]).sum() / row["people"]  # for the average resident, 0 if no marsh
     row["homes_exposed_100yr_pct"] = df["SUM_res_units_2010_exp_FEMA100"].sum() / df["SUM_total_residential_units_201"].sum() * 100
+    high = df["socVulnRank"].isin(["High social vulnerability", "Highest social vulnerability"])
+    no_marsh = df["marsh_group"] == "No marsh"
+    row["high_vulnerability_no_marsh_pct"] = df.loc[high & no_marsh, "estimate_totPop"].sum() / df.loc[high, "estimate_totPop"].sum() * 100
+    row["other_areas_no_marsh_pct"] = df.loc[~high & no_marsh, "estimate_totPop"].sum() / df.loc[~high, "estimate_totPop"].sum() * 100
     by_bay[name] = row
 by_bay = pd.DataFrame(by_bay).T.round(1)
 print(by_bay)

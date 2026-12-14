@@ -55,7 +55,7 @@ output_path = maps / "marsh_wave_attenuation_map.html"
 m.to_html(output_path)
 
 # color key
-items = [("No modeled marsh within 1 km", [220, 220, 220]), ("Small wave reduction", Blues_9.colors[1]), ("Medium", Blues_9.colors[4]), ("Large", Blues_9.colors[8]), ("Marsh with wave data", [35, 139, 69]), ("Priority community (outline)", [200, 30, 30])]
+items = [("No modeled marsh within 1 km", [220, 220, 220]), ("25% wave reduction", Blues_9.colors[2]), ("50%", Blues_9.colors[4]), ("100%", Blues_9.colors[8]), ("Marsh with wave data", [35, 139, 69]), ("Priority community (outline)", [200, 30, 30])]
 dots = ""
 for label, c in items:
     dots += f'<span style="margin-right:14px"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:4px;background:rgb({c[0]},{c[1]},{c[2]})"></span>{label}</span>'

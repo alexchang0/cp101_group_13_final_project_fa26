@@ -177,7 +177,18 @@ Compares demographics, social vulnerability, and flood exposure across marsh gro
 - `outputs/tables/homes_exposed_by_water_level.csv`
 - Three charts in `outputs/figures/`
 
-### Step 5: Priority Index
+### Step 5: Marsh Protection by Vulnerability
+
+**Script:** `src/vulnerability_by_marsh.py`
+
+Compares marsh protection and flood exposure for high vulnerability communities and everyone else, and tests how the results change with a different marsh distance.
+
+**Outputs:**
+
+- `outputs/tables/protection_by_vulnerability.csv`
+- `outputs/tables/distance_check.csv`
+
+### Step 6: Priority Index
 
 **Script:** `src/priority_index.py`
 
@@ -188,7 +199,17 @@ Flags communities that are flood exposed, socially vulnerable, and receive less 
 - `outputs/tables/priority_communities*.csv`
 - Priority index chart in `outputs/figures/`
 
-### Step 6: Interactive Wave Attenuation Map
+### Step 7: Tidal Marsh Map
+
+**Script:** `src/map_tidal_marsh.py`
+
+Maps every tidal marsh and the mapped shoreline around the Bay.
+
+**Output:**
+
+- `outputs/figures/tidal_marsh_shoreline_map.png`
+
+### Step 8: Interactive Wave Attenuation Map
 
 **Script:** `src/map_wave_attenuation.py`
 
@@ -198,7 +219,7 @@ Generates an interactive map of marsh wave attenuation using Lonboard.
 
 - `outputs/maps/marsh_wave_attenuation_map.html`
 
-### Step 7: Animated Flood Exposure Map
+### Step 9: Animated Flood Exposure Map
 
 **Script:** `src/map_flood_exposure.py`
 
@@ -227,7 +248,9 @@ cp101_group_13_final_project_fa26/
 │   ├── wave_attenuation.py
 │   ├── shoreline_communities.py
 │   ├── compare_communities.py
+│   ├── vulnerability_by_marsh.py
 │   ├── priority_index.py
+│   ├── map_tidal_marsh.py
 │   ├── map_wave_attenuation.py
 │   └── map_flood_exposure.py
 ├── .gitignore
@@ -302,7 +325,6 @@ Use the commands corresponding to your operating system.
 The following scripts were used during earlier stages of the project and are not part of the main analysis pipeline:
 
 - `src/inspect_data.py`
-- `src/map_tidal_marsh.py`
 - `src/plot_marsh_area_by_class.py`
 - `src/plot_shoreline_by_marsh_proximity.py`
 - `src/plot_wave_height_by_connectivity.py`
@@ -316,7 +338,7 @@ To reproduce the analysis from a fresh clone:
 2. Download and extract the consolidated raw data archive.
 3. Install Python 3.12 and create a virtual environment.
 4. Install the dependencies listed in `requirements.txt`.
-5. Run the seven analysis scripts in the specified order.
+5. Run `main.py`, which runs the nine analysis scripts in order.
 6. Review the generated tables, figures, and interactive maps in `outputs/`.
 
 The original data sources and required dataset versions are documented in Section 2 to support transparency and reproducibility.

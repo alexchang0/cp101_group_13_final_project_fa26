@@ -1,6 +1,6 @@
 # CYPLAN 101 Final Project
 
-**Identifying Flood Risk Reduction from Marshes — San Francisco Bay Area**
+**Marshes, Coastal Protection, and Community Vulnerability**
 
 **Group 13, Track B:** Alex Chang, Nick Choy, Ronit Jain
 

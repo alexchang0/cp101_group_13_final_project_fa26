@@ -8,7 +8,7 @@
 
 ## Research Question
 
-How does modeled wave attenuation vary across tidal marshes in the San Francisco Bay Area, and how do these patterns spatially relate to shoreline community vulnerability?
+How does modeled marsh wave attenuation vary across San Francisco Bay, and how does it spatially relate to shoreline community vulnerability and residential flood exposure?
 
 ## 1. Getting Started
 
@@ -33,13 +33,10 @@ Raw source data are excluded from Git due to file size limitations. A fresh clon
 
 ### Recommended: Download All Datasets
 
-1. Download `raw.zip` from our [Google Drive folder](https://drive.google.com/drive/folders/1QnaMeTZ5n4VgfJnbUcf0XkPHmH2FnAhk?usp=sharing).
+1. Download `raw.zip` from our [Google Drive folder](https://drive.google.com/drive/folders/18nk37nW_rqAOnFfZkh3UkL6wpH2uW5JO?usp=sharing).
 2. Extract the archive directly into the repository's `data/` directory.
 3. Verify that the resulting folder is `data/raw/`, not `data/raw/raw/`.
 
-Download the ZIP file itself rather than the entire Google Drive folder to avoid additional timestamped folders and split downloads.
-
-The archive is intended to provide all five required datasets organized according to the paths expected by the analysis pipeline.
 
 ### Expected Directory Structure
 
@@ -51,9 +48,6 @@ data/
     │       └── BHM2020_v1_3.gdb/
     ├── Baylands_Resilience_Metrics_v1_2.gdb/
     ├── e221c89f-01bd-4e37-a742-31a7735df244.gdb/
-    ├── SFBayShoreInventory_SFEI_2016_0/
-    │   └── ESRI ArcGIS/
-    │       └── SFBayShoreInventory__SFEI_2016.gdb/
     └── SFEI_BayShoreInventory_BHM2020update_v1/
         └── SFEI_BayShoreInventory_BHM2020update_v1.gdb/
 ```
@@ -69,7 +63,6 @@ The datasets can also be downloaded individually from their original sources and
 | Baylands Habitat Map 2020 v1.3 | [SFEI / WRMP](https://www.sfei.org/data/baylands-habitat-map-2020-bhm-2020-version-13-gis-data) | `data/raw/BHM2020/BHM2020_v1_3/BHM2020_v1_3.gdb` |
 | Baylands Resilience Metrics v1.2 | [SFEI](https://www.sfei.org/data/baylands-resilience-metrics) | `data/raw/Baylands_Resilience_Metrics_v1_2.gdb` |
 | Community Vulnerability (BCDC 2020) | [CA Open Data](https://data.ca.gov/@san-francisco-bay-conservation-and-development-commission/community-vulnerability-bcdc-2020) | `data/raw/e221c89f-01bd-4e37-a742-31a7735df244.gdb` |
-| SF Bay Shore Inventory (SFEI 2016) | [SFEI GIS Data](https://www.sfei.org/data/sf-bay-shore-inventory-gis-data) | `data/raw/SFBayShoreInventory_SFEI_2016_0/ESRI ArcGIS/SFBayShoreInventory__SFEI_2016.gdb` |
 | SF Bay Shore Inventory BHM2020 Update | [SFEI GIS Data](https://www.sfei.org/data/sf-bay-shore-inventory-gis-data) | `data/raw/SFEI_BayShoreInventory_BHM2020update_v1/SFEI_BayShoreInventory_BHM2020update_v1.gdb` |
 
 For the Community Vulnerability dataset, select **Download → File Geodatabase**. Keep the original directory name, `e221c89f-01bd-4e37-a742-31a7735df244.gdb`.
@@ -304,7 +297,7 @@ Verify that:
 
 - `raw.zip` has been fully extracted.
 - The extracted datasets are located inside `data/raw/`.
-- All five geodatabases match the paths listed in Section 2.
+- All four geodatabases match the paths listed in Section 2.
 - There are no additional timestamped wrapper folders.
 - The geodatabase directories contain their original files.
 

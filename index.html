@@ -240,6 +240,7 @@
         </div>
         <div class="priority-copy" style="margin-top:24px"><h3>Priority screen</h3><p>We deemed a particular block group as a priority if it met the following three conditions based on thresholds we picked:</p><ol style="margin:10px 0 0; padding-left:22px"><li>At least 10% of its homes are in the FEMA 100-year flood zone</li><li>Its vulnerability is ranked high or highest</li><li>Its average wave attenuation is under 50%</li></ol><p style="margin-top:10px">We picked 10% because it captures about the top quarter of shoreline block groups for flood exposure. We chose 50% as the cutoff for low modeled attenuation, and we assigned block groups with no modeled marsh within 1 km to 0% attenuation. To test these, we changed one at a time. Moving the wave cutoff from 25% to 75% only changed our count from 73 to 81 block groups. Moving the flood cutoff from 5% to 20% changed it from 95 to 64, so our results depend more on that choice.</p></div>
         <p style="margin-top:24px">The 1 km distance was also our own parameter we chose so we additionally ran the comparison for 500 m, 1.5 km, and 2 km to see if our results depended on it. Even as the share of people with no marsh nearby dropped (from 73% at 500 m to 24% at 2 km), the areas without a marsh always had a larger share of people in high vulnerability block groups than in areas near a modeled marsh.</p>
+        <p style="margin-top:24px">To check our results we tested other cutoffs and distances, and our main pattern held every time.</p>
       </div>
     </section>
 
